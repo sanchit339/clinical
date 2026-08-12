@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-display: "Fraunces", "Noto Serif Devanagari", Georgia, serif;
+  --font-deva: "Noto Sans Devanagari", "Manrope", sans-serif;
+
+  --color-ink: #15241d;
+  --color-ink-2: #24362c;
+  --color-mute: #5d6f65;
+  --color-paper: #f3eee4;
+  --color-card: #fffbf4;
+  --color-line: #e4dac8;
+  --color-sage: #2c6a4f;
+  --color-sage-2: #3d8664;
+  --color-leaf: #dcebe2;
+  --color-gold: #b8923a;
+  --color-gold-2: #d7b056;
+  --color-gold-soft: #f4e8c4;
+  --color-coral: #c2543a;
+  --color-sky: #3d6f8b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-display);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cfc3ad transparent;
+}
+
+.mr-text {
+  font-family: var(--font-deva);
+}
+
+.wave-bar {
+  transform-origin: center bottom;
+  animation: wave 1s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.45s ease both;
+}
+
+@keyframes type-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--color-sage);
+  margin-left: 2px;
+  vertical-align: -2px;
+  animation: type-caret 0.9s steps(1) infinite;
+}
+
+.grade-1 {
+  background: #efe7d4;
+  color: #6b5a2c;
+}
+.grade-2 {
+  background: #e4d3a0;
+  color: #5a4718;
+}
+.grade-3 {
+  background: #c9a44a;
+  color: #2a220c;
+}
+.grade-4 {
+  background: #2c6a4f;
+  color: #f4fff8;
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  #root,
+  body {
+    background: white;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
